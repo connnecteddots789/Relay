@@ -1,0 +1,105 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Relay — Control your Windows laptop from your phone</title>
+<meta name="description" content="Use your phone as a Windows remote over Wi-Fi. Launch apps, adjust volume and change slides. Try the interactive demo or download Relay for free.">
+<meta name="theme-color" content="#ffffff">
+<meta property="og:title" content="Relay — Your laptop, in your pocket.">
+<meta property="og:description" content="A phone remote for Windows. Try the interactive demo, then pair your own devices over Wi-Fi.">
+<meta property="og:type" content="website">
+<meta property="og:image" content="https://relay-remote.pages.dev/share.png">
+<link rel="icon" href="relay.svg">
+<link rel="stylesheet" href="style.css">
+<script defer src="commands.js"></script>
+<script defer src="demo.js"></script>
+</head>
+<body>
+<svg xmlns="http://www.w3.org/2000/svg" class="sprites" aria-hidden="true">
+<symbol viewBox="0 0 24 24" id="down"><path d="M12 3v12m-5-5 5 5 5-5M4 16v4h16v-4"/></symbol>
+<symbol viewBox="0 0 24 24" id="win"><path fill="currentColor" stroke="none" d="M2 2h9v9H2zm11 0h9v9h-9zM2 13h9v9H2zm11 0h9v9h-9z"/></symbol>
+<symbol viewBox="0 0 24 24" id="signal"><path d="M2 8Q12-.5 22 8M5.5 12q6.5-5.8 13 0M9 16q3-3 6 0M12 20v.1"/></symbol>
+<symbol viewBox="0 0 24 24" id="speaker"><path d="M3 9h4l5-4v14l-5-4H3zM16 9q3 3 0 6M19 6q6 6 0 12"/></symbol>
+<symbol viewBox="0 0 24 24" id="muted"><path d="M3 9h4l5-4v14l-5-4H3zM16 10l5 5m0-5-5 5"/></symbol>
+<symbol viewBox="0 0 24 24" id="screen"><path d="M4 16V5h16v11M2 19h20M3 16h18"/></symbol>
+<symbol viewBox="0 0 24 24" id="go"><path d="M12 20V4m-7 7 7-7 7 7"/></symbol>
+<symbol viewBox="0 0 24 24" id="slides"><path d="M3 4h18M5 4v12h14V4M12 16v5m-4 0 4-3 4 3M9 12l3-3 2 2 2-2"/></symbol>
+<symbol viewBox="0 0 24 24" id="apps"><path d="M3 3h7v7H3zM14 3h7v7h-7zM3 14h7v7H3zM14 14h7v7h-7z"/></symbol>
+<symbol viewBox="0 0 24 24" id="check"><path d="M5 12l5 5 9-10"/></symbol>
+<symbol viewBox="0 0 24 24" id="scan"><path d="M3 8V3h5m8 0h5v5M3 16v5h5m8 0h5v-5M3 12h18"/></symbol>
+<symbol viewBox="0 0 24 24" id="typing"><rect x="2" y="5" width="20" height="14" rx="3"/><path d="M6 10h.1M10 10h.1M14 10h.1M18 10h.1M8 14h8"/></symbol>
+<symbol viewBox="0 0 24 24" id="play"><path fill="currentColor" stroke="none" d="M6 4q0-2 2-1l13 8q1.5 1 0 2L8 21q-2 1-2-1Z"/></symbol>
+<symbol viewBox="0 0 24 24" id="pause"><path d="M8 5v14m8-14v14" stroke-width="4"/></symbol>
+<symbol viewBox="0 0 24 24" id="reset"><path d="M4 4v6h6M4 10a8 8 0 1 1 .7 6"/></symbol>
+</svg>
+<header><nav class="wrap">
+<a href="#home" class="brand"><img src="relay.svg" width="37" height="37" alt="">Relay</a>
+<div id="links"><a href="#setup">How it works</a><a href="#commands">Commands</a><a href="#faq">FAQ</a></div>
+<a class="btn black" href="Relay.zip" download><svg><use href="#down"/></svg>Download</a>
+<button id="menu" aria-label="Toggle navigation" aria-controls="links" aria-expanded="false"><svg viewBox="0 0 24 24"><path d="M2 7h20M2 16h20"/></svg></button>
+</nav></header>
+<main id="home">
+<section class="hero wrap">
+<div class="pitch">
+<div class="over"><svg><use href="#signal"/></svg>Wi-Fi remote for Windows</div>
+<h1>Your laptop,<br>in your <span>pocket.<svg viewBox="0 0 275 20" preserveAspectRatio="none" aria-hidden="true"><path d="M4 17Q105 -3 269 10Q186 0 45 10"/></svg></span></h1>
+<p>Open apps, adjust the volume, and change slides from your phone. Just connect both devices to the same Wi-Fi.</p>
+<div class="cta"><a class="btn blue" href="Relay.zip" download><svg><use href="#win"/></svg>Download for Windows</a>
+<button id="try" class="btn light"><svg><use href="#play"/></svg>Try demo</button></div>
+<small>Free download <b>·</b> Windows 10 &amp; 11 <b>·</b> Node.js 22+</small>
+</div>
+<div class="stage" id="demo" aria-label="Simulated phone remote">
+<div class="rings"></div><div class="grid"></div>
+<div class="wifi"><svg><use href="#signal"/></svg></div>
+<div class="phoneWrap">
+<div class="phone">
+<div class="glass">
+<div class="status"><b>9:41</b><i></i><div><svg><use href="#signal"/></svg><em></em></div></div>
+<div class="appbar"><img src="relay.svg" width="23" height="23" alt="">Relay <strong><i></i>Connected</strong></div>
+<div class="device">
+<div class="laptop"><svg><use href="#screen"/></svg></div>
+<div>My laptop<small>Windows 11</small></div>
+<span><b id="charge">86%</b><em></em></span>
+</div>
+<div class="hint">Send a command</div>
+<form id="send"><input id="instruction" maxlength="240" aria-label="Demo command" autocomplete="off" value="Set volume to 35%" placeholder="Type a command"><button aria-label="Run demo command"><svg><use href="#go"/></svg></button></form>
+<div class="hint">Quick controls</div>
+<div class="sound"><div><button id="mute" aria-label="Mute or unmute demo"><svg><use id="audioIcon" href="#speaker"/></svg></button>Volume<b id="vol">35%</b></div>
+<input id="level" type="range" value="35" min="0" max="100" aria-label="Demo volume"></div>
+<div class="keys"><button data-action="open chrome"><svg><use href="#apps"/></svg>Chrome</button><button id="media" data-action="play pause"><svg><use id="mediaIcon" href="#play"/></svg><span>Play</span></button><button data-action="next slide"><svg><use href="#slides"/></svg>Next slide</button></div>
+<div class="bar"></div>
+</div></div></div>
+<div class="toast" role="status"><div class="ok"><svg><use id="resultIcon" href="#check"/></svg></div><div><small id="kind">Command sent</small><b id="result">Volume set to 35%</b></div></div>
+<div class="caption"><i></i>Interactive demo</div>
+<button id="restore" aria-label="Reset demo" title="Reset demo"><svg><use href="#reset"/></svg></button>
+</div>
+</section>
+<section class="band" id="setup"><div class="wrap">
+<div class="label">How it works</div><h2>From download to remote.</h2>
+<div class="steps">
+<article><div><svg><use href="#down"/></svg><span>01</span></div><h3>Start Relay on Windows</h3><p>Install <a href="https://nodejs.org/en/download" target="_blank" rel="noopener noreferrer">Node.js 22 or later</a>. Extract the <a href="Relay.zip" download>Relay ZIP</a> and double-click <strong>Start Relay.cmd</strong>. Leave the window open.</p></article>
+<article><div><svg><use href="#scan"/></svg><span>02</span></div><h3>Pair your phone</h3><p>On the same trusted Wi-Fi, scan the QR code on your laptop. Tap <strong>Get pairing code</strong> on your phone and enter the six digits on the laptop.</p></article>
+<article><div><svg><use href="#typing"/></svg><span>03</span></div><h3>Send a command</h3><p>Tap a control, type a command, or use your phone keyboard’s dictation. Start with <strong>Check battery</strong> to see the laptop respond.</p></article>
+</div></div></section>
+<section class="wrap split" id="commands">
+<div><div class="label">Commands</div><h2>Try it for yourself.</h2><p>Choose a phrase to run it on the demo phone. The simulation stays in this browser and never connects to a real laptop.</p></div>
+<div class="examples">
+<button data-example="Open Chrome and set volume to 10"><svg><use href="#apps"/></svg>Open Chrome and set volume to 10</button>
+<button data-example="Next slide"><svg><use href="#slides"/></svg>Next slide</button>
+<button data-example="Check battery"><svg><use href="#screen"/></svg>Check battery</button>
+<button data-example="Volume 25 karo"><svg><use href="#speaker"/></svg>Volume 25 karo</button>
+</div></section>
+<section class="wrap split" id="faq">
+<div><div class="label">FAQ</div><h2>Good to know.</h2></div>
+<div class="faq">
+<details><summary>Do I need an app on my phone?</summary><p>No. Relay runs on Windows and opens a remote in your phone’s browser. You don’t need a Relay account.</p></details>
+<details><summary>Can I use Relay away from home?</summary><p>Both devices need to be on the same trusted private network. Keep the laptop awake and unlocked. Guest networks may block communication between devices.</p></details>
+<details><summary>What can Relay control?</summary><p>It recognizes specific commands for supported apps, websites, folders, volume, media keys, battery status and slides. Combine up to five actions in one message. Media controls require a compatible player, and slide controls need the presentation in front. Relay can’t carry out arbitrary tasks.</p></details>
+<details><summary>How does pairing work?</summary><p>One phone can pair at a time. Only approve requests you recognize. The phone interface loads over local HTTP, so use a trusted network. The session expires after 30 minutes without a successful phone command. Click Stop Relay on your laptop to shut it down.</p></details>
+<details><summary>What’s in the download?</summary><p>A ZIP with the Windows launcher, source code, setup guide and tests. The launcher uses Node.js and Windows PowerShell. You can review the files before starting it.</p></details>
+</div></section>
+</main>
+<footer><div class="wrap"><a class="brand" href="#home"><img src="relay.svg" width="30" height="30" alt="">Relay</a><a href="#home">Back to top ↑</a></div></footer>
+</body></html>
+

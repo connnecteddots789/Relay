@@ -1,0 +1,83 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#f4f6fb">
+<title>Relay · Laptop remote</title>
+<link rel="icon" href="/art.svg">
+<link rel="stylesheet" href="/style.css">
+<script defer src="/nacl.js"></script><script defer src="/box.js"></script><script defer src="/app.js"></script>
+</head>
+<body>
+<header><div class="wrap top">
+<div class="brand"><svg viewBox="0 0 40 40" width="36" height="36" aria-hidden="true"><rect width="40" height="40" rx="12" fill="#3156f6"/><g fill="none" stroke="white" stroke-width="4.3" stroke-linecap="round" transform="rotate(-42 20 20)"><path d="M22 13h-8a7 7 0 0 0 0 14h1"/><path d="M18 27h8a7 7 0 0 0 0-14h-1"/><path d="M16 20h8" stroke="#bdf7ff"/></g></svg>Relay</div>
+<div class="spacer"></div><button id="guide" class="quiet"><i data-i="book"></i><span>Commands</span></button>
+<button hidden id="stop" class="outline"><i data-i="power"></i>Stop Relay</button>
+</div></header>
+<main class="wrap">
+<div id="notice" role="status" hidden></div>
+<section id="welcome" hidden class="panel">
+<img src="/art.svg" alt="">
+<h1>Pair with your laptop</h1><p id="instructions">Request a code here, then enter it in the Relay window on your laptop.</p>
+<strong id="code" hidden></strong><button class="primary" id="join">Get pairing code <i data-i="arrow"></i></button>
+<button class="quiet" id="cancel" hidden>Cancel pairing</button>
+</section>
+<div id="dashboard" hidden>
+<div class="intro"><h1 id="title">Laptop remote</h1><div class="online"><span></span><b id="connection">Server online</b></div></div>
+<div id="layout">
+<section id="pair" class="panel" hidden>
+<div class="sectionTitle"><i data-i="phone"></i><h2 id="pairTitle">Pair your phone</h2></div>
+<div id="idle">
+<p>Join the same Wi-Fi, scan with your phone’s camera and tap <b>Get pairing code</b>.</p>
+<div class="qr"><img id="qr" alt="QR code to open the phone remote"></div>
+<div class="muted">Or open this address on your phone</div>
+<div class="url"><i data-i="wifi"></i><code id="url"></code></div>
+</div>
+<form id="approve" hidden>
+<p>Enter the six-digit code shown on your phone. Only connect a device you recognize.</p>
+<input id="pin" aria-label="Pairing code" placeholder="000000" inputmode="numeric" maxlength="6" pattern="[0-9]{6}" autocomplete="off" required>
+<button class="primary">Connect phone <i data-i="arrow"></i></button>
+</form>
+<div id="connected" hidden>
+<div class="success"><i data-i="check"></i></div><h2>Phone paired</h2><p>You can now send commands from your phone. Keep Relay running on this laptop.</p>
+</div>
+<div id="peerBlock" hidden><div id="peer" class="muted"></div><button id="disconnect" class="outline">Disconnect phone</button></div>
+</section>
+<div id="controls">
+<section class="device">
+<img src="/art.svg" alt="">
+<div class="eyebrow"><i data-i="laptop"></i>WINDOWS LAPTOP</div>
+<h2 id="device">This laptop</h2>
+<div class="metrics"><span><i data-i="battery"></i><b id="battery">—</b></span><span><i data-i="volume"></i><b id="volume">—</b></span></div>
+</section>
+<section class="panel command">
+<h2 id="commandTitle">Try a command</h2>
+<form id="send">
+<textarea id="text" aria-label="Your instruction" rows="2" required maxlength="240" enterkeyhint="send" placeholder="Open Chrome and set volume to 10"></textarea>
+<div class="sendBottom"><span id="hint"><i data-i="keyboard"></i><span>Press Enter to send</span></span>
+<button class="primary" id="submit">Send <i data-i="arrow"></i></button></div>
+</form>
+<div id="response" role="status" hidden></div>
+<div class="chips" id="examples"></div>
+</section>
+</div>
+</div>
+<section id="quick" hidden>
+<h2>Quick controls</h2>
+<div id="tabs"></div><div class="panel" id="actions"></div>
+</section>
+<section class="panel recent"><div class="sectionTitle"><i data-i="history"></i><h2>Recent activity</h2></div><div id="list"></div></section>
+</div>
+<footer><i data-i="shield"></i><span id="foot">Use only on trusted private Wi-Fi. Sessions expire after 30 minutes without a phone command.</span></footer>
+<button class="quiet" hidden id="leave">Disconnect from laptop</button>
+</main>
+<dialog id="help"><div class="sectionTitle"><h2>Command guide</h2><button class="quiet" id="close" aria-label="Close"><i data-i="x"></i></button></div>
+<p>Type a command or use the microphone on your phone keyboard. Check the words, then tap Send.</p>
+<h3>Apps &amp; websites</h3><p>Say “Open” followed by Chrome, Edge, YouTube, Gmail, Google, Google Calendar, Maps, GitHub, WhatsApp, Calculator, Notepad, Paint, Settings, Task Manager or File Explorer.</p>
+<h3>Sound &amp; media</h3><p>“Set volume to 10”, “volume up”, “mute”, “unmute”, “play”, “pause”, “next track” or “previous track”. Use an existing media session. Setting a positive volume also unmutes.</p>
+<h3>Windows &amp; presentations</h3><p>“Open Downloads”, “open Documents”, “open Pictures”, “open Music”, “show desktop”, “battery” or “status”. For “next slide” and “previous slide”, keep your slides or PDF in front.</p>
+<h3>Combine up to five actions</h3><p>“Open Chrome and set volume to ten”<br>“Chrome kholo aur volume 10 karo”<br>“Open Notepad, then open Calculator”</p>
+<h3>Pairing help</h3><p>Keep both devices on the same private network. Guest Wi-Fi can block connections between devices. If Windows asks, allow Node.js only on your trusted private network. Restart Relay after a Wi-Fi change.</p>
+</dialog>
+</body></html>
