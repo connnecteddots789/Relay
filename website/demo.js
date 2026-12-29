@@ -3,6 +3,9 @@ const el=id=>document.getElementById(id);
 const field=el('instruction');
 const reduced=matchMedia('(prefers-reduced-motion: reduce)');
 let volume=35,muted=false,playing=false,slide=1;
+let db;
+try{db=window.localStorage}catch{}
+const shortcuts=window.RelayShortcuts.create(db,'relay.demo.shortcuts');
 function result(text,kind='Command sent',error=false){
  el('kind').textContent=kind;
  el('result').textContent=text;
@@ -38,7 +41,7 @@ function simulate(item){
 function run(text){
  field.value=text;
  try{
-   const all=window.relayParse(text).map(simulate);paint();
+   const all=window.relayParse(shortcuts.expand(text)).map(simulate);paint();
    if(all.length>1)result(all.at(-1),all.length+' actions completed');else result(all[0]);
  }catch{
    result('Try “Open Chrome” or “Volume 25”','Unsupported command',true);
@@ -65,4 +68,52 @@ el('menu').onclick=()=>toggleMenu(!el('links').classList.contains('open'));
 document.addEventListener('click',e=>{if(!el('menu').contains(e.target))toggleMenu(false)});
 document.addEventListener('keydown',e=>{if(e.key==='Escape')toggleMenu(false)});
 paint();
+let editing=-1;
+function plan(){
+ try{el('plan').textContent=window.relayParse(el('phrase').value).map(a=>a.label).join(' → ')}
+ catch(e){el('plan').textContent=e.message}
+}
+function edit(index){
+ editing=index;
+ const row=shortcuts.list()[index];
+ el('nickname').value=row?.name||'';
+ el('phrase').value=row?.text||'';
+ el('saveShortcut').textContent=row?'Save changes':'Save shortcut';
+ el('cancelEdit').hidden=!row;
+ plan();
+}
+function renderShortcuts(){
+ const list=el('saved');
+ list.replaceChildren();
+ shortcuts.list().forEach(({name,text},index)=>{
+   const row=document.createElement('div');
+   function add(label,click){
+     const b=document.createElement('button');
+     b.textContent=label;b.onclick=click;b.title=text;
+     b.setAttribute('aria-label',label+' '+name);
+     row.append(b);
+     return b;
+   }
+   const play=add('▶  '+name,()=>{focusDemo();run('Run '+name)});
+   play.setAttribute('aria-label','Run '+name);
+   add('Edit',()=>{edit(index);el('nickname').focus()});
+   const remove=add('Delete',()=>{
+     if(remove.textContent==='Delete'){remove.textContent='Confirm';return}
+     try{shortcuts.remove(index);edit(-1);renderShortcuts();el('plan').textContent='Shortcut removed.'}
+     catch(e){el('plan').textContent=e.message}
+   });
+   list.append(row);
+ });
+}
+el('phrase').oninput=plan;
+el('cancelEdit').onclick=()=>edit(-1);
+el('build').onsubmit=e=>{
+ e.preventDefault();
+ try{
+   const name=el('nickname').value.trim();
+   shortcuts.save(name,el('phrase').value,editing);
+   edit(-1);renderShortcuts();el('plan').textContent='Saved. Tap '+name+' below to run the demo.';
+ }catch(err){el('plan').textContent=err.message}
+};
+renderShortcuts();plan();
 

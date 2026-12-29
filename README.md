@@ -16,6 +16,12 @@ You need Windows 10 or 11, [Node.js 22 or newer](https://nodejs.org/en/download)
 4. Tap **Get pairing code** on the phone. Enter the six digits on the laptop and click **Connect phone**.
 5. Send **Check battery** from the phone. You can also use your keyboard’s dictation or the quick controls.
 
+## Saved shortcuts
+
+Choose **New shortcut** in the phone or laptop interface. Start from **Study mode**, **Quiet time** or **Morning**, or write your own sequence. Preview up to five actions, save, then tap the name or send **Run Study mode**. Edit and delete shortcuts from the same panel.
+
+Each browser can store up to 20 shortcuts per site address. The [public shortcut demo](https://relay-remote.pages.dev/#shortcuts) saves a separate practice list and never sends commands to your laptop.
+
 ## Commands to try
 
 | Type or dictate | What happens |

@@ -27,7 +27,8 @@ function createRelay(worker,ip,listenPort=port,now=Date.now){
  const qr=qrImage(url+'/');
  let pair=null,queue=Promise.resolve(),pendingOps=0,history=[],lastStatus={},lastRead=-Infinity,closing=false;
  const files={'/':['index.html','text/html'],'/app.js':['app.js','text/javascript'],'/style.css':['style.css','text/css'],
-   '/nacl.js':['nacl.js','text/javascript'],'/box.js':['box.js','text/javascript'],'/art.svg':['art.svg','image/svg+xml']};
+   '/nacl.js':['nacl.js','text/javascript'],'/box.js':['box.js','text/javascript'],'/art.svg':['art.svg','image/svg+xml'],
+   '/shortcuts.js':['shortcuts.js','text/javascript'],'/commands.js':['../commands.js','text/javascript']};
  const servers=[];
  function expire(){
    if(pair&&now()>=pair.until)pair=null;

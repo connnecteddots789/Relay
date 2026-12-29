@@ -72,6 +72,13 @@ test('Static files and the Windows status command', {skip:process.platform!=='wi
  for(const m of html.matchAll(/(?:href|src)="(\/[^"]+)"/g)){
    assert.equal((await fetch(url+m[1])).status,200,m[1]);
  }
+ const scripts=await Promise.all([...html.matchAll(/<script defer src="([^"]+)"/g)].map(async m=>(await fetch(url+m[1])).text()));
+ const vm=require('node:vm');
+ new vm.Script(scripts.join('\n;\n'));
+ const ctx={window:{}};
+ vm.runInNewContext(scripts.slice(-3,-1).join('\n;\n'),ctx);
+ assert.equal(ctx.window.relayParse('volume 20')[0].value,20);
+ assert.equal(ctx.window.RelayShortcuts.validate('Study mode','Open Notepad').text,'Open Notepad');
  async function post(host,path,body){
    const r=await fetch(host+'/'+path,{method:'POST',headers:{Origin:host,'Content-Type':'application/json'},body:JSON.stringify(body)});
    assert.equal(r.status,200);
@@ -85,4 +92,27 @@ test('Static files and the Windows status command', {skip:process.platform!=='wi
  assert.equal(result.seq,1);
  assert.match(result.result,/Battery|AC power/);
  assert.equal((await post(laptop,'state',{})).history[0].source,'Phone');
+});
+
+test('Named shortcuts expand to validated instructions and persist only when saved',()=>{
+ const {create}=require('./public/shortcuts');
+ const db=new Map(),storage={getItem:k=>db.get(k),setItem:(k,v)=>db.set(k,v)};
+ const s=create(storage);
+ const command='Open Notepad and set volume to 10';
+ s.save('Study mode',command);
+ assert.equal(s.expand('RUN   study mode.'),command);
+ assert.equal(s.expand('Run Chrome'),'Run Chrome');
+ assert.equal(create(storage).expand('Run study mode'),command);
+ assert.equal(create(storage,'other').list().length,0);
+ assert.deepEqual(parse(s.expand('run study mode')).map(x=>x.action),['notepad','volume']);
+ for(const [name,text] of [['Study Mode','mute'],['Chrome','mute'],['Too much','volume 101'],['Test','open chrome and unknown'],['Test','run study mode'],['Test','mute and mute and mute and mute and mute and mute'],['<x>','mute']]){
+   assert.throws(()=>s.save(name,text));
+ }
+ assert.equal(s.list().length,1);
+ s.save('Study time','Open Calculator',0);
+ assert.equal(s.expand('run Study mode'),'run Study mode');
+ assert.equal(s.expand('run Study time'),'Open Calculator');
+ s.remove(0);
+ assert.deepEqual(create(storage).list(),[]);
+ assert.throws(()=>create().save('Test','mute'),/Storage/);
 });

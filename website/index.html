@@ -13,6 +13,7 @@
 <link rel="icon" href="relay.svg">
 <link rel="stylesheet" href="style.css">
 <script defer src="commands.js"></script>
+<script defer src="shortcuts.js"></script>
 <script defer src="demo.js"></script>
 </head>
 <body>
@@ -90,6 +91,18 @@
 <button data-example="Check battery"><svg><use href="#screen"/></svg>Check battery</button>
 <button data-example="Volume 25 karo"><svg><use href="#speaker"/></svg>Volume 25 karo</button>
 </div></section>
+<section class="wrap split" id="shortcuts">
+<div><div class="label">Shortcuts</div><h2>One tap, several actions.</h2><p>Name up to five actions and run them together. Try saving Study mode, then send “Run Study mode” in the demo phone.</p><p class="note">Demo shortcuts stay in this browser. Create your real shortcuts in the paired remote.</p></div>
+<div class="builder">
+<form id="build">
+<label>Shortcut name<input id="nickname" value="Study mode" maxlength="32" required autocomplete="off"></label>
+<label>Command<input id="phrase" value="Open Notepad and set volume to 10" maxlength="240" required autocomplete="off"></label>
+<div id="plan" role="status"></div>
+<div class="buttons"><button class="btn blue" id="saveShortcut">Save shortcut</button><button type="button" id="cancelEdit" hidden>Cancel</button></div>
+</form>
+<div id="saved"></div>
+</div>
+</section>
 <section class="wrap split" id="faq">
 <div><div class="label">FAQ</div><h2>Good to know.</h2></div>
 <div class="faq">

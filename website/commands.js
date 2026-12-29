@@ -1,4 +1,5 @@
 'use strict';
+(function(){
 const apps = {
   chrome: 'Google Chrome', edge: 'Microsoft Edge', calculator: 'Calculator',
   notepad: 'Notepad', explorer: 'File Explorer', downloads: 'Downloads', documents: 'Documents',
@@ -71,5 +72,6 @@ function parse(input){
   if(!parts.length||parts.length>5) throw Error('Send between one and five actions.');
   return parts.map(parseOne);
 }
-window.relayParse=parse;
-
+if(typeof module==='object')module.exports={parse,apps};
+else window.relayParse=parse;
+})();

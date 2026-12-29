@@ -12,6 +12,12 @@ Control your laptop from a phone browser on the same trusted Wi-Fi. You can type
 
 Keep the laptop awake and unlocked. One phone tab can connect at a time. A refresh usually keeps the session. If you lose the phone tab, click Disconnect phone on the laptop and pair again. The session ends after 30 minutes without a successful phone command. Closing just the browser leaves the server running. Use **Stop Relay** or close the Relay terminal to end it.
 
+## Saved shortcuts
+
+Tap **New shortcut** under the command box. Choose **Study mode**, **Quiet time** or **Morning** as a starting point, or enter your own name and up to five supported actions. The preview shows the actions in order. Saving a shortcut does not run it.
+
+Tap its name to run it, or type or dictate **Run Study mode** and send. **Edit** lets you change or delete it. You can keep up to 20 shortcuts per browser and site address. They use local browser storage and do not sync between devices. A new laptop IP will have a separate list on the phone. Clearing site data removes the saved shortcuts for that address.
+
 ## Examples
 
 - Open Chrome and set volume to 10

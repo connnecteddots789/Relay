@@ -7,7 +7,8 @@
 <title>Relay · Laptop remote</title>
 <link rel="icon" href="/art.svg">
 <link rel="stylesheet" href="/style.css">
-<script defer src="/nacl.js"></script><script defer src="/box.js"></script><script defer src="/app.js"></script>
+<script defer src="/nacl.js"></script><script defer src="/box.js"></script>
+<script defer src="/commands.js"></script><script defer src="/shortcuts.js"></script><script defer src="/app.js"></script>
 </head>
 <body>
 <header><div class="wrap top">
@@ -55,11 +56,14 @@
 <h2 id="commandTitle">Try a command</h2>
 <form id="send">
 <textarea id="text" aria-label="Your instruction" rows="2" required maxlength="240" enterkeyhint="send" placeholder="Open Chrome and set volume to 10"></textarea>
+<div id="preview" class="preview" hidden></div>
 <div class="sendBottom"><span id="hint"><i data-i="keyboard"></i><span>Press Enter to send</span></span>
 <button class="primary" id="submit">Send <i data-i="arrow"></i></button></div>
 </form>
 <div id="response" role="status" hidden></div>
 <div class="chips" id="examples"></div>
+<div class="shortcutHead"><h3>My shortcuts</h3><button type="button" id="newShortcut"><i data-i="plus"></i>New shortcut</button></div>
+<div id="favorites"></div>
 </section>
 </div>
 </div>
@@ -72,8 +76,21 @@
 <footer><i data-i="shield"></i><span id="foot">Use only on trusted private Wi-Fi. Sessions expire after 30 minutes without a phone command.</span></footer>
 <button class="quiet" hidden id="leave">Disconnect from laptop</button>
 </main>
+<dialog id="editor" aria-labelledby="editorTitle">
+<form id="editForm">
+<div class="sectionTitle"><h2 id="editorTitle">New shortcut</h2><button type="button" id="dismiss" class="quiet" aria-label="Cancel"><i data-i="x"></i></button></div>
+<label>Name<input required maxlength="32" id="shortcutName" autocomplete="off" placeholder="Study mode"></label>
+<label>Command<textarea id="shortcutText" required maxlength="240" rows="3" placeholder="Open Notepad and set volume to 10"></textarea></label>
+<div id="templates" class="chips"></div>
+<div class="preview" id="steps" aria-live="polite"></div>
+<p id="storageNote">Saved in this browser at this address. You can tap a shortcut or say “Run Study mode” with keyboard dictation.</p>
+<p id="editError" role="alert" hidden></p>
+<div class="editActions"><button type="button" id="remove" hidden>Delete</button><button class="primary">Save shortcut</button></div>
+</form>
+</dialog>
 <dialog id="help"><div class="sectionTitle"><h2>Command guide</h2><button class="quiet" id="close" aria-label="Close"><i data-i="x"></i></button></div>
 <p>Type a command or use the microphone on your phone keyboard. Check the words, then tap Send.</p>
+<h3>Shortcuts</h3><p>Choose New shortcut and save up to five actions under one name. Tap the shortcut to run it, or send “Run” followed by its name. Edit lets you rename, change or delete it. Shortcuts stay in this browser at this address.</p>
 <h3>Apps &amp; websites</h3><p>Say “Open” followed by Chrome, Edge, YouTube, Gmail, Google, Google Calendar, Maps, GitHub, WhatsApp, Calculator, Notepad, Paint, Settings, Task Manager or File Explorer.</p>
 <h3>Sound &amp; media</h3><p>“Set volume to 10”, “volume up”, “mute”, “unmute”, “play”, “pause”, “next track” or “previous track”. Use an existing media session. Setting a positive volume also unmutes.</p>
 <h3>Windows &amp; presentations</h3><p>“Open Downloads”, “open Documents”, “open Pictures”, “open Music”, “show desktop”, “battery” or “status”. For “next slide” and “previous slide”, keep your slides or PDF in front.</p>

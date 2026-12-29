@@ -25,3 +25,16 @@ nav,footer .wrap{justify-content:space-between;height:88px;position:relative}.br
  .phoneWrap,.stage:focus-within .phoneWrap{transform:translateY(-19px)}
 }
 @media(max-width:360px){.caption{font-size:7px;letter-spacing:.4px;left:10px}}
+#shortcuts{border-top:1px solid var(--line)}
+#shortcuts .note{font-size:14px}
+.builder{min-width:0;padding:24px;background:#f6f8fc;border:1px solid var(--line);border-radius:20px}
+#build{display:grid;gap:15px}
+#build label{display:grid;gap:7px;font-weight:600;font-size:14px}
+#build input{border:1px solid #dae0f2;padding:12px 13px;background:white;border-radius:10px;width:100%;font-weight:400;font-size:16px}
+#plan{color:#344987;font-size:14px;overflow-wrap:anywhere}
+.buttons,#saved>div{display:flex;align-items:center;gap:14px}
+.buttons .btn{height:44px;font-size:15px;padding:0 18px}
+#saved>div{border-top:1px solid #dde2ec;padding:15px 0 0;margin-top:16px;font-size:14px}
+#saved button:first-child{color:#2c45d7;text-align:left;font-weight:650;flex:1;overflow-wrap:anywhere}
+#saved button:last-child{color:#a23525}
+@media(max-width:520px){.builder{padding:16px}#build input{padding:11px 8px}}

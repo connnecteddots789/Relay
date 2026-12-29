@@ -12,3 +12,20 @@ dialog{width:min(510px,94%);padding:26px;border:0;border-radius:20px;color:inher
 @media(max-width:880px){.wrap{width:94%}#layout{gap:14px;grid-template-columns:1fr 1.25fr}.panel,.device{padding:20px}.chips button{padding:8px}.device img{width:46%}.device h2{font-size:20px}.metrics{gap:10px}.qr{margin:20px auto}}
 @media(max-width:710px){.wrap{width:calc(100% - 32px)}.top{height:62px;gap:4px}.brand{font-size:22px;gap:8px}.brand svg{width:31px;height:31px}.top button{font-size:13px;padding:8px}.top:has(#stop:not([hidden])) #guide span{display:none}.intro{margin:20px 0 15px}h1{font-size:24px}h2{font-size:18px}.online{font-size:12px}#layout{display:block}#pair{margin-bottom:16px}.panel,.device{padding:18px;border-radius:18px}.device{min-height:135px}.device h2{font-size:19px;margin:7px 0 12px;max-width:57%}.device img{width:44%;max-width:218px}.metrics{font-size:13px}.eyebrow{font-size:10px;letter-spacing:1px;gap:6px}.command{gap:12px}#send{padding:11px}#hint{font-size:12px;line-height:1.35;margin-right:8px}#hint i{display:none}.chips{gap:6px}.chips button{font-size:12px}.chips i{display:none}#submit{padding:10px 13px}.recent{margin-top:16px}.row{font-size:13px;gap:6px}.row time{font-size:11px;white-space:nowrap}.row span{font-size:12px}footer{align-items:flex-start;font-size:12px}.qr{width:175px}#welcome{margin-top:24px}#quick h2{font-size:19px}#tabs{gap:2px}#tabs button{font-size:13px}.phone #title{font-size:22px}}
 @media(max-width:365px){.chips button{font-size:11px}.device img{width:37%}.device h2{max-width:63%}.wrap{width:94%}.primary{font-size:13px}#tabs button{padding:9px 4px}code{font-size:12px}}
+.shortcutHead,.editActions,#favorites>div{display:flex;align-items:center;gap:8px;justify-content:space-between}
+.shortcutHead{border-top:1px solid var(--line);padding-top:12px;margin-bottom:-8px}
+.shortcutHead h3{margin:0}.shortcutHead button{color:var(--blue);padding:8px 6px;font-size:13px;gap:4px}
+#favorites{display:grid;gap:8px}#favorites p,#storageNote{font-size:13px}
+#favorites>div{border-radius:12px;background:#f4f6fc;padding:4px}
+.runShortcut{flex:1;min-width:0;text-align:left;justify-content:flex-start;gap:11px;padding:10px}
+.runShortcut i{color:var(--blue)}.runShortcut span{overflow-wrap:anywhere}
+.runShortcut small{font-weight:400;color:var(--muted);display:block;margin-top:2px;font-size:12px}
+#favorites button:last-child{color:#3c5197;font-size:13px}
+#editForm{display:grid;gap:16px}#dismiss{margin-left:auto}
+#editForm label{display:grid;gap:6px;font-size:14px;font-weight:600}
+#editForm input,#editForm textarea{width:100%;min-width:0;padding:11px 13px;font:400 16px/1.4 "Segoe UI",sans-serif;border:1px solid #ced5e8;border-radius:11px}
+#editForm textarea:focus{outline:3px solid #8da8ff}
+.preview{font-size:13px;color:#2a448e;background:#ebf0ff;border-radius:9px;padding:9px 11px;overflow-wrap:anywhere}
+.preview.error{color:#785611;background:#fef4db}#editError,#remove{color:#ac3819;font-size:14px}
+.editActions .primary{margin-left:auto}
+@media(max-width:510px){#editor{padding:17px}#editForm{gap:12px}#editForm .chips button{padding:7px}.editActions button{padding:10px}}

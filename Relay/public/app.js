@@ -57,6 +57,7 @@ function phone(op,text){
  const out=serial.then(request);serial=out.catch(()=>{});return out;
 }
 function reset(){
+ $('editor').close();$('preview').hidden=true;
  session=null;phase='';save();show('dashboard',false);show('welcome');show('leave',false);
  show('join');show('cancel',false);show('code',false);$('code').textContent='';
  $('instructions').textContent='Request a code here, then enter it in the Relay window on your laptop.';
@@ -154,21 +155,91 @@ $('stop').onclick=async()=>{
 };
 async function send(text,clear=false){
  if(busy||!text.trim())return;
+ const command=shortcuts.expand(text);
  busy=true;$('submit').disabled=true;tell('response','Sending…');
  try{
-  const result=await(admin?post('command',{text}):phone('command',text));
+  const result=await(admin?post('command',{text:command}):phone('command',command));
   metrics(result);tell('response','✓  '+result.result);
-  if(clear&&$('text').value===text)$('text').value='';
+  if(clear&&$('text').value===text){$('text').value='';preview()}
   refresh();
  }catch(e){tell('response',e.message,true)}
  finally{busy=false;$('submit').disabled=false}
 }
+if(!window.RelayShortcuts||!window.relayParse){
+ tell('notice','Relay was updated. Stop Relay on your laptop, reopen Start Relay.cmd and refresh this page.',true);
+ show('stop',admin);
+ throw Error('Relay requires an updated server.');
+}
+let localStore;
+try{localStore=window.localStorage}catch{}
+const shortcuts=RelayShortcuts.create(localStore);
+let editing=-1;
+function actionSummary(text){
+ return relayParse(text).map(a=>a.label).join(' → ');
+}
+function preview(){
+ const text=$('text').value.trim();
+ if(!text){show('preview',false);return}
+ try{tell('preview',actionSummary(shortcuts.expand(text)))}
+ catch{tell('preview','Finish a supported command or check the command guide.',true)}
+}
+function previewEdit(){
+ tell('editError','');
+ $('remove').textContent='Delete';
+ const text=$('shortcutText').value.trim();
+ if(!text){tell('steps','Choose a preset or enter up to five actions.');return}
+ try{tell('steps',actionSummary(text))}catch(e){tell('steps',e.message,true)}
+}
+function editShortcut(index){
+ editing=index;
+ const item=shortcuts.list()[index];
+ $('editorTitle').textContent=item?'Edit shortcut':'New shortcut';
+ $('shortcutName').value=item?.name||'';
+ $('shortcutText').value=item?.text||shortcuts.expand($('text').value);
+ show('remove',!!item);show('templates',!item);
+ previewEdit();$('editor').showModal();
+}
+function drawShortcuts(){
+ const container=$('favorites');container.replaceChildren();
+ const items=shortcuts.list();
+ if(!items.length){
+   const hint=document.createElement('p');hint.textContent='Save commands you use often and run them with one tap.';container.append(hint);
+ }
+ items.forEach(({name,text},index)=>{
+   const line=document.createElement('div'),run=button('','next',()=>send(text));
+   const inner=document.createElement('span'),label=document.createElement('b'),summary=document.createElement('small');
+   label.textContent=name;summary.textContent=actionSummary(text);
+   inner.append(label,summary);run.append(inner);run.className='runShortcut';
+   const edit=button('Edit','',()=>editShortcut(index));
+   edit.setAttribute('aria-label','Edit '+name);
+   line.append(run,edit);container.append(line);
+ });
+ preview();
+}
+for(const [name,text] of [['Study mode','Open Notepad and set volume to 10'],['Quiet time','Mute and show desktop'],['Morning','Open Calendar and open Gmail']]){
+ $('templates').append(button(name,'',()=>{$('shortcutName').value=name;$('shortcutText').value=text;previewEdit()}));
+}
+$('text').oninput=preview;
+$('newShortcut').onclick=()=>editShortcut(-1);
+$('dismiss').onclick=()=>$('editor').close();
+$('shortcutText').oninput=$('shortcutName').oninput=previewEdit;
+$('editForm').onsubmit=e=>{
+ e.preventDefault();
+ try{shortcuts.save($('shortcutName').value,$('shortcutText').value,editing);drawShortcuts();$('editor').close()}
+ catch(err){tell('editError',err.message,true)}
+};
+$('remove').onclick=()=>{
+ if($('remove').textContent==='Delete'){$('remove').textContent='Confirm delete';return}
+ try{shortcuts.remove(editing);drawShortcuts();$('editor').close()}
+ catch(err){tell('editError',err.message,true)}
+};
+drawShortcuts();
 $('send').onsubmit=e=>{e.preventDefault();send($('text').value,true)};
 $('text').onkeydown=e=>{if(e.key==='Enter'&&!e.shiftKey&&!e.isComposing){e.preventDefault();send($('text').value,true)}};
 $('guide').onclick=()=>$('help').showModal();
 $('close').onclick=()=>$('help').close();
 for(const [label,ic] of [['Open Chrome','chrome'],['Volume 10%','volume'],['Battery','battery']]){
- $('examples').append(button(label,ic,()=>{$('text').value=label;$('text').focus()}));
+ $('examples').append(button(label,ic,()=>{$('text').value=label;preview();$('text').focus()}));
 }
 const sound=[['Quieter','minus','volume down'],['Mute','mute','mute'],['Louder','plus','volume up'],
  ['Previous','prev','previous'],['Play / pause','play','play pause'],['Next','next','next'],['Unmute','volume','unmute']];
