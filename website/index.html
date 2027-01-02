@@ -4,10 +4,10 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Relay — Control your Windows laptop from your phone</title>
-<meta name="description" content="Use your phone as a Windows remote over Wi-Fi. Launch apps, adjust volume and change slides. Try the interactive demo or download Relay for free.">
+<meta name="description" content="Use your phone to play YouTube videos, search Google, launch apps and adjust Windows volume by voice. Connect over the internet or private Wi-Fi.">
 <meta name="theme-color" content="#ffffff">
 <meta property="og:title" content="Relay — Your laptop, in your pocket.">
-<meta property="og:description" content="A phone remote for Windows. Try the interactive demo, then pair your own devices over Wi-Fi.">
+<meta property="og:description" content="Say what to play on your Windows laptop from your phone. Try the demo, then pair over the internet or private Wi-Fi.">
 <meta property="og:type" content="website">
 <meta property="og:image" content="https://relay-remote.pages.dev/share.png">
 <link rel="icon" href="relay.svg">
@@ -21,6 +21,9 @@
 <symbol viewBox="0 0 24 24" id="down"><path d="M12 3v12m-5-5 5 5 5-5M4 16v4h16v-4"/></symbol>
 <symbol viewBox="0 0 24 24" id="win"><path fill="currentColor" stroke="none" d="M2 2h9v9H2zm11 0h9v9h-9zM2 13h9v9H2zm11 0h9v9h-9z"/></symbol>
 <symbol viewBox="0 0 24 24" id="signal"><path d="M2 8Q12-.5 22 8M5.5 12q6.5-5.8 13 0M9 16q3-3 6 0M12 20v.1"/></symbol>
+<symbol viewBox="0 0 24 24" id="mic"><rect x="8.5" y="2" width="7" height="13" rx="3.5"/><path d="M5 11.5a7 7 0 0 0 14 0M12 19v3M9 22h6"/></symbol>
+<symbol viewBox="0 0 24 24" id="search"><circle cx="10.5" cy="10.5" r="7.5"/><path d="m16 16 5 5"/></symbol>
+<symbol viewBox="0 0 24 24" id="video"><rect x="2" y="5" width="20" height="14" rx="4"/><path d="m10 9 5 3-5 3Z" stroke-width="1.2" fill="currentColor"/></symbol>
 <symbol viewBox="0 0 24 24" id="speaker"><path d="M3 9h4l5-4v14l-5-4H3zM16 9q3 3 0 6M19 6q6 6 0 12"/></symbol>
 <symbol viewBox="0 0 24 24" id="muted"><path d="M3 9h4l5-4v14l-5-4H3zM16 10l5 5m0-5-5 5"/></symbol>
 <symbol viewBox="0 0 24 24" id="screen"><path d="M4 16V5h16v11M2 19h20M3 16h18"/></symbol>
@@ -43,16 +46,16 @@
 <main id="home">
 <section class="hero wrap">
 <div class="pitch">
-<div class="over"><svg><use href="#signal"/></svg>Wi-Fi remote for Windows</div>
+<div class="over"><svg><use href="#mic"/></svg>Voice remote for Windows</div>
 <h1>Your laptop,<br>in your <span>pocket.<svg viewBox="0 0 275 20" preserveAspectRatio="none" aria-hidden="true"><path d="M4 17Q105 -3 269 10Q186 0 45 10"/></svg></span></h1>
-<p>Open apps, adjust the volume, and change slides from your phone. Just connect both devices to the same Wi-Fi.</p>
+<p>Say “Play a sunrise timelapse on YouTube” into your phone. Relay opens it on your laptop, even if your phone is on mobile data.</p>
 <div class="cta"><a class="btn blue" href="Relay.zip" download><svg><use href="#win"/></svg>Download for Windows</a>
 <button id="try" class="btn light"><svg><use href="#play"/></svg>Try demo</button></div>
 <small>Free download <b>·</b> Windows 10 &amp; 11 <b>·</b> Node.js 22+</small>
 </div>
 <div class="stage" id="demo" aria-label="Simulated phone remote">
 <div class="rings"></div><div class="grid"></div>
-<div class="wifi"><svg><use href="#signal"/></svg></div>
+<button id="voice" title="Simulate a voice command" aria-label="Simulate a voice command without using your microphone"><span><svg><use href="#mic"/></svg></span>Voice demo</button>
 <div class="phoneWrap">
 <div class="phone">
 <div class="glass">
@@ -60,19 +63,31 @@
 <div class="appbar"><img src="relay.svg" width="23" height="23" alt="">Relay <strong><i></i>Connected</strong></div>
 <div class="device">
 <div class="laptop"><svg><use href="#screen"/></svg></div>
-<div>My laptop<small>Windows 11</small></div>
+<div>My laptop<small>Internet mode</small></div>
 <span><b id="charge">86%</b><em></em></span>
 </div>
 <div class="hint">Send a command</div>
-<form id="send"><input id="instruction" maxlength="240" aria-label="Demo command" autocomplete="off" value="Set volume to 35%" placeholder="Type a command"><button aria-label="Run demo command"><svg><use href="#go"/></svg></button></form>
+<form id="send"><input id="instruction" maxlength="240" aria-label="Demo command" autocomplete="off" value="Play sunrise timelapse" placeholder="Type a command"><button aria-label="Run demo command"><svg><use href="#go"/></svg></button></form>
 <div class="hint">Quick controls</div>
 <div class="sound"><div><button id="mute" aria-label="Mute or unmute demo"><svg><use id="audioIcon" href="#speaker"/></svg></button>Volume<b id="vol">35%</b></div>
 <input id="level" type="range" value="35" min="0" max="100" aria-label="Demo volume"></div>
 <div class="keys"><button data-action="open chrome"><svg><use href="#apps"/></svg>Chrome</button><button id="media" data-action="play pause"><svg><use id="mediaIcon" href="#play"/></svg><span>Play</span></button><button data-action="next slide"><svg><use href="#slides"/></svg>Next slide</button></div>
 <div class="bar"></div>
 </div></div></div>
-<div class="toast" role="status"><div class="ok"><svg><use id="resultIcon" href="#check"/></svg></div><div><small id="kind">Command sent</small><b id="result">Volume set to 35%</b></div></div>
-<div class="caption"><i></i>Interactive demo</div>
+<div class="toast" role="status">
+<div class="ok"><svg><use id="resultIcon" href="#check"/></svg></div>
+<svg class="art" viewBox="0 0 72 48" aria-hidden="true">
+ <defs><linearGradient id="dawn" x2="0" y2="1"><stop stop-color="#5151b4"/><stop offset=".48" stop-color="#fd9595"/><stop offset=".75" stop-color="#ffe0a5"/></linearGradient></defs>
+ <rect width="72" height="48" fill="url(#dawn)"/>
+ <circle cx="41" cy="23" r="10" fill="#fff1bb"/>
+ <path fill="#b16b9e" d="M0 27 17 13 25 24 30 20 42 28 50 25 64 17 72 22V48H0Z"/>
+ <path fill="#74488c" d="M0 18 15 27 21 26 33 33 51 29 60 23 66 25 72 21V48H0Z"/>
+ <path fill="#352961" d="M0 26 16 33 24 33 38 40 59 34 72 29V48H0Z"/>
+ <path stroke="#fff9" d="M4 44h64"/><path stroke="#ff626d" d="M4 44h21"/>
+</svg>
+<div class="out"><small id="kind">Playing on YouTube</small><b id="result">Sunrise timelapse</b></div>
+</div>
+<div class="caption"><i></i>Simulated remote</div>
 <button id="restore" aria-label="Reset demo" title="Reset demo"><svg><use href="#reset"/></svg></button>
 </div>
 </section>
@@ -80,15 +95,17 @@
 <div class="label">How it works</div><h2>From download to remote.</h2>
 <div class="steps">
 <article><div><svg><use href="#down"/></svg><span>01</span></div><h3>Start Relay on Windows</h3><p>Install <a href="https://nodejs.org/en/download" target="_blank" rel="noopener noreferrer">Node.js 22 or later</a>. Extract the <a href="Relay.zip" download>Relay ZIP</a> and double-click <strong>Start Relay.cmd</strong>. Leave the window open.</p></article>
-<article><div><svg><use href="#scan"/></svg><span>02</span></div><h3>Pair your phone</h3><p>On the same trusted Wi-Fi, scan the QR code on your laptop. Tap <strong>Get pairing code</strong> on your phone and enter the six digits on the laptop.</p></article>
-<article><div><svg><use href="#typing"/></svg><span>03</span></div><h3>Send a command</h3><p>Tap a control, type a command, or use your phone keyboard’s dictation. Start with <strong>Check battery</strong> to see the laptop respond.</p></article>
+<article><div><svg><use href="#scan"/></svg><span>02</span></div><h3>Pair your phone</h3><p>Choose <strong>Internet</strong> on your laptop for mobile data or a different Wi-Fi network. Scan the QR code with your phone, tap <strong>Get pairing code</strong> and enter the six digits on your laptop.</p></article>
+<article><div><svg><use href="#mic"/></svg><span>03</span></div><h3>Ask for a video</h3><p>Tap the mic in a supported browser and say <strong>Play a sunrise timelapse on YouTube</strong>. You can also type, paste a YouTube link or use keyboard dictation.</p></article>
 </div></div></section>
 <section class="wrap split" id="commands">
-<div><div class="label">Commands</div><h2>Try it for yourself.</h2><p>Choose a phrase to run it on the demo phone. The simulation stays in this browser and never connects to a real laptop.</p></div>
+<div><div class="label">Commands</div><h2>Try it for yourself.</h2><p>Pick a phrase to see what happens on the demo phone. Tap its blue microphone to cycle through sample voice commands. The demo never uses your mic or connects to a laptop.</p></div>
 <div class="examples">
+<button data-example="Play a sunrise timelapse on YouTube"><svg><use href="#video"/></svg>Play a sunrise timelapse on YouTube</button>
+<button data-example="Search YouTube for coffee recipes"><svg><use href="#search"/></svg>Search YouTube for coffee recipes</button>
+<button data-example="Search Google for sunset in Mangalore"><svg><use href="#search"/></svg>Search Google for sunset in Mangalore</button>
 <button data-example="Open Chrome and set volume to 10"><svg><use href="#apps"/></svg>Open Chrome and set volume to 10</button>
 <button data-example="Next slide"><svg><use href="#slides"/></svg>Next slide</button>
-<button data-example="Check battery"><svg><use href="#screen"/></svg>Check battery</button>
 <button data-example="Volume 25 karo"><svg><use href="#speaker"/></svg>Volume 25 karo</button>
 </div></section>
 <section class="wrap split" id="shortcuts">
@@ -107,10 +124,12 @@
 <div><div class="label">FAQ</div><h2>Good to know.</h2></div>
 <div class="faq">
 <details><summary>Do I need an app on my phone?</summary><p>No. Relay runs on Windows and opens a remote in your phone’s browser. You don’t need a Relay account.</p></details>
-<details><summary>Can I use Relay away from home?</summary><p>Both devices need to be on the same trusted private network. Keep the laptop awake and unlocked. Guest networks may block communication between devices.</p></details>
+<details><summary>Do I need the same Wi-Fi or a hotspot?</summary><p>Choose Internet mode to use separate networks. Both devices need internet access. Cloudflare forwards encrypted messages between them. Pair while you have access to the laptop and keep it awake with Relay running. On the same trusted private Wi-Fi, you can also pair locally without Cloudflare.</p></details>
+<details><summary>How does voice input work?</summary><p>In Internet mode, tap the mic in a supported phone browser. Use Command for a full instruction, or pick Play, YouTube or Google and just say the title or topic. Turn on Auto-send to skip the send button. Your browser may send audio to its speech recognition provider. If the mic is unavailable, use keyboard dictation or type instead.</p></details>
+<details><summary>How does Relay choose a YouTube video?</summary><p>“Play” followed by a title asks Relay to open the first video match on your laptop. If Relay can’t identify one, it opens YouTube results. Your browser may require a click to start playback. Paste a YouTube video link to open a specific video, or say “Search YouTube for” followed by a topic to browse results.</p></details>
 <details><summary>What can Relay control?</summary><p>It recognizes specific commands for supported apps, websites, folders, volume, media keys, battery status and slides. Combine up to five actions in one message. Media controls require a compatible player, and slide controls need the presentation in front. Relay can’t carry out arbitrary tasks.</p></details>
-<details><summary>How does pairing work?</summary><p>One phone can pair at a time. Only approve requests you recognize. The phone interface loads over local HTTP, so use a trusted network. The session expires after 30 minutes without a successful phone command. Click Stop Relay on your laptop to shut it down.</p></details>
-<details><summary>What’s in the download?</summary><p>A ZIP with the Windows launcher, source code, setup guide and tests. The launcher uses Node.js and Windows PowerShell. You can review the files before starting it.</p></details>
+<details><summary>How does pairing work?</summary><p>One phone can pair at a time. Keep the QR code private and approve only your own phone within 90 seconds. The local phone page loads over HTTP, so use local mode only on trusted Wi-Fi. The session expires after 30 minutes without a successful phone command. Click Stop Relay on the laptop to shut it down.</p></details>
+<details><summary>What’s in the download?</summary><p>A ZIP with the Windows launcher, source code, setup guide and tests. The launcher uses Node.js and Windows PowerShell. <a href="https://github.com/connnecteddots789/Relay">View the source on GitHub</a> before starting it.</p></details>
 </div></section>
 </main>
 <footer><div class="wrap"><a class="brand" href="#home"><img src="relay.svg" width="30" height="30" alt="">Relay</a><a href="#home">Back to top ↑</a></div></footer>

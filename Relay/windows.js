@@ -2,6 +2,7 @@
 const {spawn}=require('node:child_process');
 const path=require('node:path');
 const readline=require('node:readline');
+const {browse}=require('./browser');
 // This script is fixed. Only validated action IDs and integers travel over stdin.
 const script=String.raw`
 $ErrorActionPreference='Stop'
@@ -29,7 +30,14 @@ module.exports=function windows(){
   const fail=()=>{dead=true;if(active)active('ERR');};
   proc.once('error',fail); proc.once('exit',fail);proc.stdin.on('error',fail);
   readline.createInterface({input:proc.stdout}).on('line',line=>{if(active)active(line)});
-  function run({action,value=0}){
+  async function run(item,assertSession=()=>{}){
+    const {action,value=0}=item;
+    if(['youtubePlay','youtubeSearch','googleSearch'].includes(action)){
+      const status=await run({action:'status'});
+      assertSession();
+      const actionResult=await browse(item,assertSession);
+      return {...status,actionResult};
+    }
     return new Promise((resolve,reject)=>{
       if(active||dead) return reject(Error('Windows helper unavailable. Restart Relay.'));
       const timer=setTimeout(()=>{fail();proc.kill()},12000);

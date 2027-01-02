@@ -29,3 +29,25 @@ dialog{width:min(510px,94%);padding:26px;border:0;border-radius:20px;color:inher
 .preview.error{color:#785611;background:#fef4db}#editError,#remove{color:#ac3819;font-size:14px}
 .editActions .primary{margin-left:auto}
 @media(max-width:510px){#editor{padding:17px}#editForm{gap:12px}#editForm .chips button{padding:7px}.editActions button{padding:10px}}
+.switch{display:flex;align-items:center;background:#eef2fb;border-radius:13px;padding:4px;gap:2px}
+.switch button{flex:1;color:#51617e;font-size:13px;padding:9px 5px;white-space:nowrap;border-radius:10px}
+.switch button[aria-pressed=true]{background:white;box-shadow:0 2px 5px #1c357b17;color:#224adb}
+#network{margin-top:20px}#network button{font-size:14px;padding:11px 4px}
+#scan{margin:auto 0}.qr{width:min(270px,96%);margin:18px auto}
+#internetNote{max-width:280px;margin:auto}
+.voiceBar,.voiceBar label{display:flex;gap:7px;align-items:center}
+.voiceBar{padding-bottom:12px;margin-bottom:12px;border-bottom:1px solid var(--line);flex-wrap:wrap}
+.voiceBar label{font-size:13px;margin-left:auto;color:#465574;gap:5px;cursor:pointer}
+.voiceBar input{margin:0;accent-color:var(--blue);width:16px;height:16px}
+.voiceBar select{background:transparent;border:0;font:inherit;font-size:13px;color:#3a4a6b;max-width:110px;padding:7px 0;cursor:pointer}
+#mic{color:#234bec;background:#e7edff;padding:9px 12px}
+#mic:hover{background:#dbe5ff}
+#mic[aria-pressed=true]{background:#ffe5e5;color:#a12538}
+#controls,#list,.row{overflow-wrap:anywhere}.row span,.row time{white-space:nowrap}
+.phone .device{min-height:128px;padding:20px}.phone .device img{max-width:240px}
+@media(max-width:480px){#modes button{font-size:12px;padding:10px 3px}
+ .voiceBar{gap:4px}.voiceBar label,.voiceBar select{font-size:12px}
+ #mic{font-size:13px;gap:5px;padding:9px}
+ .phone .device{padding:16px;min-height:110px}.row{flex-wrap:wrap}
+}
+@media(max-width:365px){#mic{padding:7px}#mic i{display:none}.voiceBar select{max-width:78px}.voiceBar label{font-size:11px}#modes button{font-size:11px}}
